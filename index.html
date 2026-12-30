@@ -121,7 +121,12 @@ nav a[aria-current=page]{background:#f3e8d0;color:#7a5610}
 .mini-av .av{width:74px;height:96px;border-radius:16px;margin:0}
 .abas{display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin-bottom:8px}
 .abas button{flex:0 0 auto}.abas button[aria-pressed=true]{background:#8f660f;border-color:#8f660f;color:#fff}
-.grupo button.tranca{opacity:.45}
+.grupo button.cor.tranca{opacity:.35}
+.grupo .minis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grupo button.op{display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:18px;padding:5px 5px 7px;line-height:1.25}
+.op .foto{width:100%;height:84px;border-radius:12px;display:block}
+.op small{font-size:10px}.grupo button.op.tranca .foto{filter:grayscale(1);opacity:.4}
+.grupo button.op[aria-pressed=true]{background:#8f660f;border-color:#8f660f;color:#fff}
 .eu{display:flex;gap:14px;align-items:center;justify-content:center;text-align:left;margin-top:20px}
 .lua svg{width:64px;height:64px;display:block;margin:0 auto 6px}
 #abertura{position:fixed;inset:0;background:#2f2a4a;z-index:20;display:grid;place-items:center;animation:some .6s 1.3s forwards}
@@ -140,7 +145,7 @@ nav a[aria-current=page]{background:#f3e8d0;color:#7a5610}
 <div id="rainha" class="cartaz" hidden></div>
 <div class="tiles">
 <a href="#carta"><span>✦</span>Carta do dia</a><a href="#qual"><span>❓︎</span>Qual tiragem é pra mim?</a>
-<a href="#agendar"><span>🗓️</span>Agendar horário</a><a href="#vale"><span>🎁</span>Vale-presente</a>
+<a href="#agendar"><span>🗓️</span>Agendar horário</a><a href="#vale"><span>🎁</span>Presentear</a>
 <a href="#dicas"><span>🌿</span>Dicas da Kyara</a><a href="#sobre"><span>☀︎</span>Sobre a Kyara</a>
 <a href="#como"><span>➊</span>Como funciona</a><a href="#faq"><span>💬</span>Perguntas frequentes</a>
 </div>
@@ -202,10 +207,13 @@ nav a[aria-current=page]{background:#f3e8d0;color:#7a5610}
 <label class="campo">Seu nome<input id="ag-nome" maxlength="60" autocomplete="name"></label>
 <a class="btn largo direto" id="ag-ir" target="_blank" rel="noopener">Pedir pelo WhatsApp</a><p id="ag-aviso" role="status" style="font-size:14px">O horário só fica confirmado depois que a Kyara responder.</p></section>
 
-<section class="view" id="v-vale"><a class="volta" href="#inicio">‹ Voltar</a><h2>Vale-presente</h2><p style="margin-bottom:14px">Dê uma leitura de presente. Você paga por Pix e a Kyara combina com a pessoa.</p>
-<label class="campo">Qual leitura?<select id="va-leitura"></select></label>
-<label class="campo">Para quem?<input id="va-para" maxlength="60"></label>
-<label class="campo">Seu nome<input id="va-nome" maxlength="60" autocomplete="name"></label>
+<section class="view" id="v-vale"><a class="volta" href="#inicio">‹ Voltar</a><h2>Presentear</h2><p style="margin-bottom:14px">Dê uma leitura ou um valor de presente. O pagamento é por Pix.</p>
+<div class="chips"><button type="button" class="mini" id="va-t" aria-pressed="true">Uma tiragem</button><button type="button" class="mini" id="va-d" aria-pressed="false">Um valor</button></div>
+<label class="campo" id="va-caixa-t">Qual tiragem?<select id="va-leitura"></select></label>
+<div id="va-caixa-d" hidden><p><strong>Qual valor?</strong></p><div class="chips" id="va-valores"></div><label class="campo" id="va-caixa-outro" hidden>Outro valor (R$)<input id="va-outro" inputmode="numeric" maxlength="5"></label></div>
+<label class="campo">Para quem? (@ do site ou número)<input id="va-para" maxlength="60" placeholder="@usuario ou (44) 90000-0000" autocapitalize="none"></label>
+<label class="campo">Mensagem para a pessoa (opcional)<textarea id="va-msg" maxlength="300"></textarea></label>
+<label class="campo">Quem está enviando (opcional)<input id="va-nome" maxlength="60" autocomplete="name"></label>
 <a class="btn largo direto" id="va-ir" target="_blank" rel="noopener">Presentear pelo WhatsApp</a><p id="va-aviso" role="status"></p></section>
 
 <section class="view" id="v-dicas"><a class="volta" href="#inicio">‹ Voltar</a><h2>Dicas</h2><div id="dicas"></div></section>
@@ -235,7 +243,7 @@ nav a[aria-current=page]{background:#f3e8d0;color:#7a5610}
   <a href="#espaco/cartao"><span>☀︎</span>Meu cartão</a><a href="#espaco/personagem"><span>🧙‍♀️</span>Meu personagem</a>
   <a href="#espaco/historico"><span>🃏</span>Minhas tiragens</a><a href="#espaco/conquistas"><span>🏅</span>Conquistas</a>
   <a href="#espaco/diario"><span>📔</span>Meu diário</a><a href="#espaco/mes"><span>👑</span>Consulente do mês</a>
-  <a href="#espaco/indicar"><span>💛</span>Indicar amiga</a><a href="#espaco/dados"><span>⚙︎</span>Meus dados</a>
+  <a href="#espaco/indicar"><span>💛</span>Indicar alguém</a><a href="#espaco/dados"><span>⚙︎</span>Meus dados</a>
  </div>
 </div></section>
 
@@ -245,18 +253,18 @@ nav a[aria-current=page]{background:#f3e8d0;color:#7a5610}
 <p id="aviso-dados" role="status"></p><button type="button" class="mini sec" id="sair">Sair da conta</button><button type="button" class="mini sec" id="apagar">Apagar meu cadastro</button></section>
 
 <section class="view" id="v-espaco-cartao"><a class="volta" href="#espaco">‹ Voltar</a><h2>Meu cartão</h2><p id="resumo"></p><div class="selos" id="selos"></div><p id="premio"></p><p class="cartaz">A cada 10 tiragens, 1 de até R$ 20 é grátis 🎁</p></section>
-<section class="view" id="v-espaco-personagem"><a class="volta" href="#espaco">‹ Voltar</a><h2>Personagem</h2><div id="previa"></div><div class="abas" id="abas"></div><div id="opcoes"></div><button type="button" class="mini sec" id="sortear">🎲 Surpresa</button><button type="button" class="btn largo" id="guardar">Salvar personagem</button><p id="avisob" role="status"></p><p style="font-size:13px">Os itens com 🔒 liberam conforme você faz tiragens.</p></section>
+<section class="view" id="v-espaco-personagem"><a class="volta" href="#espaco">‹ Voltar</a><h2>Personagem</h2><div id="previa"></div><div class="abas" id="abas"></div><p id="avisob2" role="status" style="font-size:13px;font-weight:700"></p><div id="opcoes"></div><button type="button" class="mini sec" id="sortear">🎲 Surpresa</button><button type="button" class="btn largo" id="guardar">Salvar personagem</button><p id="avisob" role="status"></p><p style="font-size:13px">Os itens com 🔒 liberam conforme você faz tiragens.</p></section>
 <section class="view" id="v-espaco-historico"><a class="volta" href="#espaco">‹ Voltar</a><h2>Minhas tiragens</h2><div id="historico" class="lista"></div></section>
 <section class="view" id="v-espaco-conquistas"><a class="volta" href="#espaco">‹ Voltar</a><h2>Conquistas</h2><div id="conq-eu"></div><div class="conq" id="conq" style="margin-top:14px"></div></section>
 <section class="view" id="v-espaco-diario"><a class="volta" href="#espaco">‹ Voltar</a><h2>Meu diário</h2><p style="font-size:13px;margin-bottom:10px">Suas anotações só aparecem para você aqui no site.</p>
 <form id="nota"><textarea id="nota-texto" maxlength="1000" required placeholder="O que você sentiu na sua leitura?"></textarea><button class="btn largo" type="submit">Guardar</button></form><p id="nota-aviso" role="status"></p><div id="notas"></div></section>
-<section class="view" id="v-espaco-mes"><a class="volta" href="#espaco">‹ Voltar</a><h2>Do mês 👑</h2><div class="cartaz"><p>Quem ganha leva <strong>1 hora de tiragens grátis</strong>. Não pode a leitura do ano nem a de vida passada.</p><p>Só tem ganhadora com mais de 10 participantes.</p><button type="button" class="btn largo" id="participar"></button></div></section>
-<section class="view" id="v-espaco-indicar"><a class="volta" href="#espaco">‹ Voltar</a><h2>Indicar amiga</h2><div class="cartaz"><p>Sua amiga coloca seu nome de usuário no cadastro. Quando ela se consultar, você ganha <strong>20% de desconto</strong>.</p><p style="font-size:24px;font-weight:700;color:#8f660f;margin:10px 0" id="meu-nome"></p><button type="button" class="btn largo" id="compartilhar">Compartilhar</button><p id="ind-aviso" role="status"></p></div></section>
+<section class="view" id="v-espaco-mes"><a class="volta" href="#espaco">‹ Voltar</a><h2>Do mês 👑</h2><div class="cartaz"><p>Quem ganha leva <strong>1 hora de tiragens grátis</strong>. Não pode a leitura do ano nem a de vida passada.</p><p>O prêmio só sai com mais de 10 participantes.</p><button type="button" class="btn largo" id="participar"></button></div></section>
+<section class="view" id="v-espaco-indicar"><a class="volta" href="#espaco">‹ Voltar</a><h2>Indicar alguém</h2><div class="cartaz"><p>Quem você indicar coloca seu nome de usuário no cadastro. Depois da consulta, você ganha <strong>20% de desconto</strong>.</p><p style="font-size:24px;font-weight:700;color:#8f660f;margin:10px 0" id="meu-nome"></p><button type="button" class="btn largo" id="compartilhar">Compartilhar</button><p id="ind-aviso" role="status"></p></div></section>
 
 <section class="view" id="v-painel"><h2>Painel</h2><div class="abas" id="p-abas"></div>
 <div data-p="Pedidos"><div id="pedidos"></div></div>
 <div data-p="Clientes" hidden><p style="font-size:13px;margin-bottom:8px">Toque em +1 selo depois de cada tiragem paga.</p><input id="busca" placeholder="Procurar por nome, e-mail ou WhatsApp"><div id="lista"></div></div>
-<div data-p="Ganhos" hidden><div id="ganhos"></div><form id="venda" class="cartaz"><p><strong>Venda de quem não tem cadastro</strong></p><label class="campo">O que foi<input id="venda-desc" maxlength="80" required></label><label class="campo">Valor (R$)<input id="venda-valor" inputmode="decimal" required></label><button class="btn largo" type="submit">Anotar</button></form></div>
+<div data-p="Ganhos" hidden><div id="ganhos"></div><form id="venda" class="cartaz"><p><strong>Venda sem cadastro</strong></p><label class="campo">O que foi<input id="venda-desc" maxlength="80" required></label><label class="campo">Valor (R$)<input id="venda-valor" inputmode="decimal" required></label><button class="btn largo" type="submit">Anotar</button></form></div>
 <div data-p="Do mês" hidden><label class="campo">Mês<select id="qualmes"><option value="0">Este mês</option><option value="-1">Mês passado</option></select></label><div class="cli" id="ranking"></div></div>
 <div data-p="Meu site" hidden><form id="site">
 <label class="campo">Status<select id="s-status"><option value="">Não mostrar</option><option value="ok">Atendendo</option><option value="cheia">Agenda cheia</option></select></label>
@@ -265,14 +273,14 @@ nav a[aria-current=page]{background:#f3e8d0;color:#7a5610}
 <label class="campo">Sobre a Kyara<textarea id="s-sobre" maxlength="3000"></textarea></label>
 <label class="campo">Como funciona<textarea id="s-como" maxlength="2000"></textarea></label>
 <label class="campo">Perguntas frequentes (pergunta numa linha, resposta embaixo, linha em branco entre elas)<textarea id="s-faq" maxlength="4000"></textarea></label>
-<label class="campo">Dicas (título numa linha, texto embaixo, linha em branco entre elas)<textarea id="s-dicas" maxlength="6000"></textarea></label>
 <button class="btn largo" type="submit">Publicar no site</button><p id="s-aviso" role="status"></p></form></div>
+<div data-p="Dicas" hidden><form id="dica" class="cartaz"><p><strong id="dica-titulo">Nova dica</strong></p><label class="campo">Título<input id="dica-t" maxlength="100" required></label><label class="campo">Texto<textarea id="dica-x" maxlength="6000" rows="10" required></textarea></label><button class="btn largo" type="submit" id="dica-ok">Publicar dica</button><button type="button" class="mini sec" id="dica-nao" hidden>Cancelar edição</button><p id="dica-aviso" role="status"></p></form><div id="dicas-lista"></div></div>
 <div data-p="Feedbacks" hidden><div id="moderar"></div></div>
 </section>
 </main>
 <nav><a href="#inicio"><span>☾</span>Início</a><a href="#tiragens"><span>✦</span>Tiragens</a><a href="#feedbacks"><span>♡</span>Feedbacks</a><a href="#espaco"><span>☀︎</span>Meu espaço</a><a href="#painel" id="nav-painel" hidden><span>⚙︎</span>Painel</a></nav>
 
-<dialog id="convite"><h3>Antes de agendar ✨</h3><p>Com o cadastro você ganha o <strong>cartão fidelidade</strong>: a cada 10 tiragens, 1 de até R$ 20 totalmente grátis.</p><p>Também dá pra concorrer a <strong>consulente do mês</strong> e ganhar <strong>20% de desconto</strong> quando um amigo seu se consultar.</p><p style="font-size:13px">O cadastro não é obrigatório.</p><button type="button" class="btn" id="fazer">Fazer o cadastro</button><a class="mini sec" id="sem" target="_blank" rel="noopener">Continuar sem cadastro</a></dialog>
+<dialog id="convite"><h3>Antes de agendar ✨</h3><p>Com o cadastro você ganha o <strong>cartão fidelidade</strong>: a cada 10 tiragens, 1 de até R$ 20 totalmente grátis.</p><p>Também dá pra concorrer a <strong>consulente do mês</strong> e ganhar <strong>20% de desconto</strong> quando alguém que você indicar se consultar.</p><p style="font-size:13px">O cadastro não é obrigatório.</p><button type="button" class="btn" id="fazer">Fazer o cadastro</button><a class="mini sec" id="sem" target="_blank" rel="noopener">Continuar sem cadastro</a></dialog>
 <dialog id="conta"><h3>Entrar</h3><button type="button" class="btn" id="entrar">Entrar com Google</button><p class="ou">ou use seu e-mail</p>
 <form id="mail"><label>E-mail<input id="email" type="email" autocomplete="email" required></label><label>Senha (6 ou mais)<input id="senha" type="password" autocomplete="current-password" minlength="6" required></label><label>Nome (só para criar conta)<input id="novonome" maxlength="60" autocomplete="name"></label>
 <button class="mini sec" type="submit">Entrar</button><button class="mini sec" type="button" id="criar">Criar conta</button><button class="mini sec" type="button" id="esqueci">Esqueci a senha</button></form>
@@ -331,53 +339,71 @@ function desenho(b,coroa){
  if(v.asas===1)asa=['M86 160C30 100 6 130 30 168C10 190 40 215 86 172Z','M114 160C170 100 194 130 170 168C190 190 160 215 114 172Z'].map(q=>d(q,'#b9e4f5','opacity=".85" stroke="#6fb7da" stroke-width="2"')).join('');
  if(v.asas>1){const f=v.asas===2?'#fff':'#3b2a63';asa=d('M88 158C60 110 20 108 8 130C26 132 24 142 14 150C34 150 34 162 24 170C44 170 46 180 40 188C66 188 80 176 90 168Z',f,'stroke="#c9ab6e"')+d('M112 158C140 110 180 108 192 130C174 132 176 142 186 150C166 150 166 162 176 170C156 170 154 180 160 188C134 188 120 176 110 168Z',f,'stroke="#c9ab6e"')}
  let atras='',frente='';
- const franja=d('M55 84C50 26 150 26 145 84C136 58 120 54 100 56C76 56 64 66 55 84Z',cab);
- if(v.cabelo===0)frente=franja+d('M56 76C58 56 76 44 92 46C82 54 72 66 66 68Z',cab);
- if(v.cabelo===1){atras=d('M48 84C44 14 156 14 152 84L158 176Q134 192 122 170L78 170Q66 192 42 176Z',cab);frente=d('M55 90C50 30 112 28 146 82C122 74 104 62 98 50C90 70 74 82 55 90Z',cab)}
- if(v.cabelo===2){atras=d('M50 80C44 12 156 12 150 80C168 98 146 112 162 130C176 150 150 160 160 178C136 192 126 170 120 160L80 160C74 170 64 192 40 178C50 160 24 150 38 130C54 112 32 98 50 80Z',cab);frente=franja}
- if(v.cabelo===3){atras=[[55,55],[72,34],[100,27],[128,34],[145,55],[152,82],[150,110],[140,134],[48,82],[50,110],[60,134]].map(p=>c(p[0],p[1],20,cab)).join('');frente=[[68,54],[84,46],[100,43],[116,46],[132,54]].map(p=>c(p[0],p[1],13,cab)).join('')}
- if(v.cabelo===4){atras=c(100,72,70,cab);frente=d('M57 76C58 40 142 40 143 76C124 56 76 56 57 76Z',cab)}
- if(v.cabelo===5){atras=c(100,28,22,cab);frente=franja+l('M86 40Q100 48 114 40',ou,3)}
- if(v.cabelo===6){atras=c(58,42,21,cab)+c(142,42,21,cab);frente=franja}
- if(v.cabelo===7){atras=d('M130 48C186 40 180 110 172 150C168 168 148 164 154 146C162 116 156 84 128 74Z',cab);frente=franja+c(138,52,6,'#e0566f')}
- if(v.cabelo===8){atras=[0,1,2,3,4,5].map(i=>c(54-i,110+i*13,10-i*.5,cab)+c(146+i,110+i*13,10-i*.5,cab)).join('');frente=franja+c(49,186,5,'#e0566f')+c(151,186,5,'#e0566f')}
- if(v.cabelo===9){atras=d('M50 78C46 18 154 18 150 78L156 128Q136 140 128 122L72 122Q64 140 44 128Z',cab);frente=d('M55 80C50 28 150 28 145 80L140 66Q100 52 60 66Z',cab)}
- if(v.cabelo===10){atras=d('M48 84C44 14 156 14 152 84L160 168Q132 180 124 158L76 158Q68 180 40 168Z',cab);frente=d('M54 92C48 26 152 26 146 92L136 70Q118 74 108 70Q92 76 82 70Q70 74 64 70Z',cab)}
- if(v.cabelo===11)frente=d('M82 56L78 24L90 36L94 10L104 32L114 14L114 36L124 28L118 56Q100 46 82 56Z',cab);
- if(v.cabelo===12)frente=d('M57 74C58 36 142 36 143 74C128 54 72 54 57 74Z',cab,'opacity=".55"');
- let pernas=r(83,196,14,40,6,pele)+r(103,196,14,40,6,pele);
- const tronco=(f)=>d('M76 140Q100 130 124 140L128 196H72Z',f), bracos=(f,ate)=>[[1,'M78 142C64 148 56 170 54 188L66 191C70 176 76 164 84 158Z'],[2,'M122 142C136 148 144 170 146 188L134 191C130 176 124 164 116 158Z']].map(([i,q])=>d(q,pele)+`<g>${l(i===1?`M80 146Q66 158 ${ate?62:68} ${ate?182:160}`:`M120 146Q134 158 ${ate?138:132} ${ate?182:160}`,f,13)}</g>`).join('');
- const calca=d('M74 188H126L122 232H104L100 206L96 232H78Z',bx), saia=d('M76 184H124L140 216H60Z',bx);
- let roupa='';
- if(v.roupa===0)roupa=calca+bracos(ro,0)+tronco(ro);
- if(v.roupa===1)roupa=bracos(ro,0)+d('M76 140Q100 130 124 140L120 170L146 220Q100 232 54 220L80 170Z',ro)+l('M80 170H120',ou,3);
- if(v.roupa===2)roupa=calca+bracos(ro,1)+d('M72 140Q100 128 128 140L132 200H68Z',ro)+l('M84 176H116L120 196H80Z','#00000033',2)+l('M93 140V160M107 140V160','#fff',2);
- if(v.roupa===3)roupa=saia+bracos(ro,0)+d('M76 140Q100 130 124 140L124 188H76Z',ro);
- if(v.roupa===4)roupa=calca+bracos(ro,0)+tronco(ro)+d('M82 162H118L126 196H74Z',bx)+l('M84 164L80 140M116 164L120 140',bx,6)+c(85,166,3,ou)+c(115,166,3,ou);
- if(v.roupa===5)roupa=calca+bracos(ro,1)+tronco(ro)+d('M88 136L100 176L112 136Z','#fff')+d('M97 142H103L106 164L100 172L94 164Z','#7c2f4a');
- if(v.roupa===6)roupa=calca+r(82,166,36,26,4,pele)+bracos(ro,0)+d('M76 140Q100 130 124 140L122 170H78Z',ro)+l('M76 190H124',ou,3);
- if(v.roupa===7){pernas=r(83,216,14,20,6,pele)+r(103,216,14,20,6,pele);roupa=bracos(ro,0)+d('M76 140Q100 130 124 140L118 166L142 232Q100 242 58 232L82 166Z',ro)+l('M82 166H118',ou,3)+est(80,210,4,ou)+est(118,196,3,ou)}
- if(v.roupa===8)roupa=calca+bracos(ro,1)+d('M74 138Q100 128 126 138L150 232Q100 244 50 232Z',ro)+l('M100 140V238',ou,3)+[[76,200],[128,188],[116,222],[70,224]].map(p=>est(p[0],p[1],5,ou)).join('')+c(100,146,5,ou);
- if(v.roupa===9)roupa=d('M76 138H124L134 232H66Z',ro)+d('M78 144L40 172L56 196L80 172ZM122 144L160 172L144 196L120 172Z',ro)+l('M84 138L112 176M116 138L100 158',bx,6)+r(74,172,52,14,2,bx)+[[78,212],[122,206]].map(p=>flor(p[0],p[1],5,'#fff')).join('');
- const sap=x=>v.sapato===0?el(x,238,13,8,sp)+l(`M${x-11} 241H${x+11}`,'#fff',3):v.sapato===1?r(x-9,216,18,24,4,sp)+el(x,239,13,7,sp):v.sapato===2?el(x,239,11,6,sp):v.sapato===3?l(`M${x-7} 230L${x+7} 236M${x+7} 230L${x-7} 236`,sp,3)+el(x,241,12,4,sp):el(x,238,9,5,pele);
- const maos=(v.roupa===9?c(48,188,7,pele)+c(152,188,7,pele):c(60,192,8,pele)+c(140,192,8,pele));
+ /* calota cobre o topo inteiro da cabeça, a franja para logo acima da sobrancelha */
+ const calota='M51 92C46 48 68 28 100 28C132 28 154 48 149 92L143 90C143 78 139 68 132 62C114 71 84 70 70 61C61 68 58 78 57 90Z';
+ const franja=d(calota,cab), risca=d('M51 94C46 46 70 28 104 28C136 30 154 52 149 94L142 90C140 74 128 62 112 46C106 62 82 72 62 74C59 80 58 86 57 94Z',cab);
+ const reta=d('M50 94C46 46 68 28 100 28C132 28 154 46 150 94L142 92L140 70Q100 66 60 70L58 92Z',cab);
+ if(v.cabelo===0)frente=franja;
+ if(v.cabelo===1){atras=d('M50 80C44 14 156 14 150 80L157 176Q136 190 120 174L80 174Q64 190 43 176Z',cab);frente=risca}
+ if(v.cabelo===2){atras=d('M52 74C44 14 156 14 148 74C168 96 146 112 162 130C176 150 150 160 160 178C136 192 126 170 120 160L80 160C74 170 64 192 40 178C50 160 24 150 38 130C54 112 32 96 52 74Z',cab);frente=risca}
+ if(v.cabelo===3){atras=[[54,58],[68,38],[88,28],[112,28],[132,38],[146,58],[152,84],[150,110],[140,132],[48,84],[50,110],[60,132]].map(p=>c(p[0],p[1],19,cab)).join('');frente=franja+[[60,64],[68,49],[82,42],[97,39],[112,41],[127,47],[140,62]].map(p=>c(p[0],p[1],11,cab)).join('')}
+ if(v.cabelo===4){atras=c(100,74,71,cab);frente=franja}
+ if(v.cabelo===5){atras=c(100,24,22,cab);frente=franja+l('M84 34Q100 42 116 34',ou,3)}
+ if(v.cabelo===6){atras=c(58,42,22,cab)+c(142,42,22,cab);frente=franja}
+ if(v.cabelo===7){atras=d('M128 40C188 30 182 110 174 152C170 170 148 166 156 148C164 116 158 80 128 70Z',cab);frente=franja+c(141,46,6,'#e0566f')}
+ if(v.cabelo===8){atras=[0,1,2,3,4,5].map(i=>c(54-i,100+i*13,11-i*.5,cab)+c(146+i,100+i*13,11-i*.5,cab)).join('');frente=franja+c(49,178,5,'#e0566f')+c(151,178,5,'#e0566f')}
+ if(v.cabelo===9){atras=d('M50 78C44 14 156 14 150 78L157 130Q136 142 126 122L74 122Q64 142 43 130Z',cab);frente=reta}
+ if(v.cabelo===10){atras=d('M50 80C44 14 156 14 150 80L160 170Q132 182 122 160L78 160Q68 182 40 170Z',cab);frente=d('M49 100C42 44 68 28 100 28C132 28 158 44 151 100L142 96L138 72L126 68L118 74L106 67L94 74L82 67L72 73L62 70L58 96Z',cab)}
+ if(v.cabelo===11)frente=d(calota,cab,'opacity=".3"')+d('M80 58C78 40 76 30 74 20L88 30L92 6L102 26L114 8L114 30L128 18C124 34 122 46 120 58Q100 48 80 58Z',cab);
+ if(v.cabelo===12)frente=d('M54 84C52 20 148 20 146 84C138 62 122 56 100 56C78 56 62 62 54 84Z',cab,'opacity=".6"');
+ /* braço: pele e manga seguem a mesma linha, então nunca desencontram */
+ const borda='stroke="#00000026" stroke-width="1.5"';
+ const braco=(lado,ate,f,larg=14)=>{const x=100-lado*17,y=148,X=100-lado*39,Y=188;return l(`M${x} ${y}L${X} ${Y}`,pele,11)+(ate?l(`M${x} ${y}L${x+(X-x)*ate} ${y+(Y-y)*ate}`,f,larg):'')};
+ const bracos=(ate,f,larg)=>braco(1,ate,f,larg)+braco(-1,ate,f,larg);
+ const tronco=(f,fim=192)=>d(`M82 139Q100 133 118 139Q124 141 124 150L125 ${fim}H75L76 150Q76 141 82 139Z`,f,borda);
+ const perna=(y)=>r(81,y,13,238-y,6,pele)+r(106,y,13,238-y,6,pele);
+ const calca=d('M76 186H124L120 235H105L100 205L95 235H80Z',bx,borda), saia=d('M77 184H123L138 216Q100 224 62 216Z',bx,borda), gola=l('M90 138Q100 147 110 138','#00000033',2.5);
+ let pernas=perna(196), roupa='';
+ if(v.roupa===0)roupa=calca+bracos(.45,ro)+tronco(ro)+gola;
+ if(v.roupa===1)roupa=bracos(.3,ro)+d('M82 139Q100 133 118 139Q123 142 122 152L117 170L140 216Q100 228 60 216L83 170L78 152Q77 142 82 139Z',ro,borda)+l('M83 170H117',ou,3.5)+gola;
+ if(v.roupa===2)roupa=calca+bracos(.88,ro,16)+tronco(ro,198)+l('M86 176H114L118 197H82Z','#00000033',2)+l('M94 142V162M106 142V162','#fff',2.5)+d('M84 140Q100 156 116 140Q100 134 84 140Z','#00000026');
+ if(v.roupa===3)roupa=saia+bracos(.45,ro)+tronco(ro,188)+gola;
+ if(v.roupa===4)roupa=calca+bracos(.45,ro)+tronco(ro)+r(84,160,32,30,5,bx)+d('M75 184H125V194H75Z',bx)+l('M87 163L83 141M113 163L117 141',bx,6)+c(88,165,3,ou)+c(112,165,3,ou);
+ if(v.roupa===5)roupa=calca+bracos(.88,ro)+tronco(ro)+d('M89 137L100 172L111 137Z','#fff')+d('M97 141H103L106 162L100 170L94 162Z','#7c2f4a')+c(100,182,2.5,ou);
+ if(v.roupa===6)roupa=calca+r(80,164,40,26,3,pele)+bracos(.45,ro)+d('M82 139Q100 133 118 139Q124 141 124 150L122 170H78L76 150Q76 141 82 139Z',ro,borda)+gola+l('M77 188H123',ou,3.5)+c(100,180,1.5,'#00000055');
+ if(v.roupa===7){pernas=perna(222);roupa=bracos(.3,ro)+d('M82 139Q100 133 118 139Q123 142 122 152L116 166L142 232Q100 242 58 232L84 166L78 152Q77 142 82 139Z',ro,borda)+l('M84 167H116',ou,3.5)+est(82,208,4,ou)+est(117,196,3,ou)+est(108,222,3,ou)+gola}
+ if(v.roupa===8)roupa=calca+bracos(.85,ro,20)+d('M82 137Q100 132 118 137Q124 140 126 150L148 232Q100 244 52 232L74 150Q76 140 82 137Z',ro,borda)+l('M100 142V238',ou,3)+[[78,200],[126,186],[118,222],[72,222]].map(p=>est(p[0],p[1],5,ou)).join('')+c(100,146,5,ou);
+ if(v.roupa===9)roupa=bracos(.72,ro,23)+d('M81 138H119Q125 141 124 152L132 232H68L76 152Q75 141 81 138Z',ro,borda)+l('M86 138L112 174M114 138L99 158',bx,6)+r(75,172,50,14,2,bx)+[[82,212],[120,204]].map(p=>flor(p[0],p[1],5,'#fff')).join('');
+ const sap=x=>v.sapato===0?el(x,238,12,8,sp,borda)+l(`M${x-9} 241H${x+9}`,'#fff',3):v.sapato===1?r(x-9,216,18,24,5,sp,borda)+el(x,239,12,7,sp):v.sapato===2?el(x,238,10,6,sp,borda):v.sapato===3?el(x,238,9,5,pele)+l(`M${x-7} 234L${x+7} 239M${x+7} 234L${x-7} 239`,sp,3)+el(x,242,11,3,sp):el(x,238,9,5,pele);
+ const maos=c(61,190,7.5,pele)+c(139,190,7.5,pele);
  const colar=['',l('M86 134Q100 142 114 134','#222',5)+c(100,141,3,ou),l('M86 138Q100 160 114 138',ou,2)+est(100,162,7,ou),[88,92,96,100,104,108,112].map((x,i)=>c(x,143+[0,4,6,7,6,4,0][i],2.8,'#fff','stroke="#c9ab6e" stroke-width=".6"')).join(''),l('M86 138Q100 158 114 138',ou,2)+c(100,162,7,'#1f55b5')+c(100,162,4,'#fff')+c(100,162,2,'#111'),l('M86 138Q100 156 114 138',L,2)+d('M100 154L107 164L100 176L93 164Z','#a98ae0','stroke="#fff"')][v.colar];
  const cabeca=c(54,92,9,pele)+c(146,92,9,pele)+el(100,86,46,50,pele);
- const oc=OLHO[v.cor_olho], olho=(x,i)=>{const t=v.olhos;if(t===3||(t===4&&i))return l(`M${x-7} 92Q${x} ${t===3?99:85} ${x+7} 92`,L,3);const h=t===1?11:t===5?5:8,w=t===1?9:7;
-  return el(x,92,w,h,'#fff')+el(x,93,w*.72,h*.8,oc)+c(x,93,h*.35,'#160c08')+c(x+2.5,89.5,2,'#fff')+l(t===2?`M${x-w-1} ${92-h*.4}Q${x} ${92-h-3} ${x+w+(i?5:1)} ${92-h-(i?2:-2)}`+(i?'':`M${x-w-1} ${92-h*.4}L${x-w-5} ${92-h-2}`):`M${x-w} ${92-h*.55}Q${x} ${92-h-3} ${x+w} ${92-h*.55}`,L,2.4)};
- const sob=[['M70 76Q80 72 90 76','M110 76Q120 72 130 76',2.5],['M70 77Q80 66 90 75','M110 75Q120 66 130 77',2.5],['M70 75H90','M110 75H130',2.8],['M70 76Q80 71 90 75','M110 75Q120 71 130 76',5]][v.sobr];
+ const oc=OLHO[v.cor_olho], iris=(x,y,n)=>c(x,y,n,oc)+c(x,y,n*.55,'#160c08')+c(x+n*.35,y-n*.4,n*.32,'#fff')+c(x-n*.35,y+n*.35,n*.16,'#fff');
+ const olho=(x,i)=>{const t=v.olhos, s=i?1:-1;
+  if(t===3)return l(`M${x-9} 91Q${x} 100 ${x+9} 91`,L,4);
+  if(t===4&&i)return l(`M${x-9} 95Q${x} 84 ${x+9} 95`,L,4);
+  if(t===2){const q=`M${x+s*11} 89Q${x+s*2} 80 ${x-s*10} 93Q${x} 105 ${x+s*11} 89Z`;
+   return d(q,'#fff')+iris(x,92.5,6.5)+l(`M${x-s*10} 92Q${x} 81 ${x+s*10} 88`,L,3.5)+d(`M${x+s*6} 84L${x+s*17} 82L${x+s*11} 91Z`,L)}
+  if(t===5)return d(`M${x-10} 91H${x+10}Q${x+9} 103 ${x} 103Q${x-9} 103 ${x-10} 91Z`,'#fff')+d(`M${x-7} 91H${x+7}Q${x+6} 101 ${x} 101Q${x-6} 101 ${x-7} 91Z`,oc)+d(`M${x-4} 91H${x+4}Q${x+3} 97 ${x} 97Q${x-3} 97 ${x-4} 91Z`,'#160c08')+c(x+3,95,1.5,'#fff')+l(`M${x-11} 91H${x+11}`,L,3.5);
+  const w=t===1?11.5:9.5,h=t===1?13:10.5;
+  return el(x,92,w,h,'#fff')+iris(x,93,t===1?9.5:7.8)+l(`M${x-w} ${92-h*.45}Q${x} ${92-h*1.4} ${x+w} ${92-h*.45}`,L,3.5)};
+ const sob=[['M71 75Q80 71 89 75','M111 75Q120 71 129 75',3.5],['M70 77Q80 66 90 74','M110 74Q120 66 130 77',3.5],['M70 74H90','M110 74H130',4],['M70 75Q80 70 90 74','M110 74Q120 70 130 75',6]][v.sobr];
  const boca=[l('M88 112Q100 123 112 112','#8a3b32',3),d('M86 110Q100 132 114 110Z','#8a3b32')+d('M90 111H110V115H90Z','#fff'),l('M90 115H110','#8a3b32',3),el(100,115,5,6,'#8a3b32'),d('M88 112Q94 106 100 111Q106 106 112 112Q100 125 88 112Z','#c0264a'),l('M88 111Q100 119 112 111','#8a3b32',3)+d('M94 115Q100 128 106 115Z','#e8677e')][v.boca];
  const det=['',el(68,108,9,5,'#e0566f','opacity=".4"')+el(132,108,9,5,'#e0566f','opacity=".4"'),[[66,105],[72,109],[77,104],[123,104],[128,109],[134,105]].map(p=>c(p[0],p[1],1.6,'#9a5b2a')).join(''),c(120,117,2,L),est(66,108,5,ou)+est(74,114,3,ou)+est(134,108,5,ou),d('M103 58a7 7 0 1 0 0 14a5.5 5.5 0 1 1 0-14Z',ou)][v.rosto];
  const nariz=l('M98 103Q100 106 103 103','#00000040',2);
- const ocu=['',c(80,92,13,'none',`stroke="${L}" stroke-width="2.5"`)+c(120,92,13,'none',`stroke="${L}" stroke-width="2.5"`)+l('M93 91H107',L,2.5),r(66,82,27,21,4,'none',`stroke="${L}" stroke-width="3"`)+r(107,82,27,21,4,'none',`stroke="${L}" stroke-width="3"`)+l('M93 90H107',L,3),l('M64 80L94 86Q94 104 79 103Q66 101 64 80ZM136 80L106 86Q106 104 121 103Q134 101 136 80ZM94 88H106','#7c2f4a',3),r(65,83,29,19,8,'#1a1a22')+r(106,83,29,19,8,'#1a1a22')+l('M94 89H106','#1a1a22',3)+l('M71 88L78 86M112 88L119 86','#fff',2),cor(80,93,11,'none').replace('fill="none"','fill="#ff8fb255" stroke="#d92f6a" stroke-width="2.5"')+cor(120,93,11,'none').replace('fill="none"','fill="#ff8fb255" stroke="#d92f6a" stroke-width="2.5"')+l('M94 90H106','#d92f6a',2.5)][v.oculos];
+ const aro=(x,cor2,fill='none',w=3)=>c(x,92,15.5,fill,`stroke="${cor2}" stroke-width="${w}"`);
+ const ocu=['',aro(80,L)+aro(120,L)+l('M95 90Q100 86 105 90',L,3),r(64,79,31,26,6,'none',`stroke="${L}" stroke-width="3"`)+r(105,79,31,26,6,'none',`stroke="${L}" stroke-width="3"`)+l('M95 89H105',L,3),
+  l('M61 78L95 87Q96 108 80 107Q63 105 61 78ZM139 78L105 87Q104 108 120 107Q137 105 139 78ZM95 89H105','#7c2f4a',3.5),
+  r(64,80,31,23,10,'#1a1a22')+r(105,80,31,23,10,'#1a1a22')+l('M95 87H105','#1a1a22',3)+l('M71 86L79 84M112 86L120 84','#fff',2),
+  [80,120].map(x=>d(`M${x} 108C${x-30} 92 ${x-14} 66 ${x} 82C${x+14} 66 ${x+30} 92 ${x} 108Z`,'#ff8fb23d','stroke="#d92f6a" stroke-width="3"')).join('')+l('M95 87H105','#d92f6a',3)][v.oculos];
  const br=x=>['',c(x,108,6,'none',`stroke="${ou}" stroke-width="2.5"`),c(x,104,4,'#fff','stroke="#c9ab6e"'),d(`M${x} 101a8 8 0 1 0 6 12a6 6 0 1 1-6-12Z`,ou),l(`M${x} 100V106`,ou,1.5)+est(x,113,7,ou),l(`M${x} 100V105`,ou,1.5)+d(`M${x} 104L${x+5} 112L${x} 121L${x-5} 112Z`,'#a98ae0')][v.brinco];
- const chap=['',d('M112 46L94 34V58ZM112 46L130 34V58Z','#d92f6a')+c(112,46,5,'#a81f50'),d('M54 66C54 20 146 20 146 66Z',ro)+d('M100 62Q150 54 166 70Q140 76 100 68Z',ro)+c(100,30,4,'#fff'),d('M54 68C50 14 150 14 146 68Z',ro)+r(52,58,96,14,7,bx)+c(100,20,11,'#fff'),l('M56 66Q100 28 144 66',ou,5)+est(100,45,8,'#fff'),[[58,62],[72,48],[90,40],[110,40],[128,48],[142,62]].map((p,i)=>flor(p[0],p[1],6,['#e58fb0','#8d6fc4','#e2603a'][i%3])).join(''),d('M40 58Q100 36 160 58Q100 76 40 58Z','#3b2a63')+d('M62 52L112 2L138 52Q100 40 62 52Z','#3b2a63')+l('M66 49Q100 38 134 49',ou,5)+est(104,30,6,ou),d('M58 56L54 18L86 40ZM142 56L146 18L114 40Z',cab)+d('M62 46L61 28L76 40ZM138 46L139 28L124 40Z','#e58fb0'),d('M44 100C28 -2 172 -2 156 100C160 70 140 40 100 40C60 40 40 70 44 100Z',ro,`stroke="${ou}" stroke-width="2"`),l('M56 64Q100 34 144 64',ou,4)+c(100,44,9,ou)+[-2,-1,0,1,2].map(i=>l(`M${100+i*11} ${32+Math.abs(i)*4}L${100+i*16} ${20+Math.abs(i)*6}`,ou,3)).join(''),l('M52 92C44 16 156 16 148 92','#33333d',8)+r(42,78,16,32,7,ro)+r(142,78,16,32,7,ro),el(100,22,34,9,'none',`stroke="${ou}" stroke-width="5"`)][v.cabeca];
+ const chap=['',d('M112 46L94 34V58ZM112 46L130 34V58Z','#d92f6a')+c(112,46,5,'#a81f50'),d('M51 68C46 14 154 14 149 68Z',ro)+d('M100 62Q150 54 166 70Q140 76 100 68Z',ro)+c(100,30,4,'#fff'),d('M50 70C42 8 158 8 150 70Z',ro)+r(52,58,96,14,7,bx)+c(100,20,11,'#fff'),l('M56 66Q100 28 144 66',ou,5)+est(100,45,8,'#fff'),[[58,62],[72,48],[90,40],[110,40],[128,48],[142,62]].map((p,i)=>flor(p[0],p[1],6,['#e58fb0','#8d6fc4','#e2603a'][i%3])).join(''),d('M40 58Q100 36 160 58Q100 76 40 58Z','#3b2a63')+d('M62 52L112 2L138 52Q100 40 62 52Z','#3b2a63')+l('M66 49Q100 38 134 49',ou,5)+est(104,30,6,ou),d('M58 56L54 18L86 40ZM142 56L146 18L114 40Z',cab)+d('M62 46L61 28L76 40ZM138 46L139 28L124 40Z','#e58fb0'),d('M44 100C28 -2 172 -2 156 100C160 70 140 40 100 40C60 40 40 70 44 100Z',ro,`stroke="${ou}" stroke-width="2"`),l('M56 64Q100 34 144 64',ou,4)+c(100,44,9,ou)+[-2,-1,0,1,2].map(i=>l(`M${100+i*11} ${32+Math.abs(i)*4}L${100+i*16} ${20+Math.abs(i)*6}`,ou,3)).join(''),l('M52 92C44 16 156 16 148 92','#33333d',8)+r(42,78,16,32,7,ro)+r(142,78,16,32,7,ro),el(100,22,34,9,'none',`stroke="${ou}" stroke-width="5"`)][v.cabeca];
  const carta=(x,y,a)=>`<g transform="rotate(${a} ${x+9} ${y+26})">${r(x,y,18,28,3,'#2f2a4a',`stroke="${ou}" stroke-width="1.5"`)}${est(x+9,y+14,6,ou)}</g>`;
  const mao=['',carta(128,170,-18)+carta(134,168,0)+carta(140,170,18),c(146,180,16,'#bfe0ff',`stroke="#fff" stroke-width="2" opacity=".9"`)+est(150,176,5,'#fff')+r(134,193,24,8,3,ou),r(136,166,10,30,2,'#f4f1ea')+d('M141 148Q150 160 141 166Q132 160 141 148Z','#ffb13b'),l('M140 194L164 146','#6a3f22',5)+est(167,140,11,ou),r(132,178,20,20,4,'#fff','stroke="#c9ab6e"')+l('M152 182q10 2 0 11','#c9ab6e',3)+l('M138 170q-4-6 2-12M148 170q-4-6 2-12','#999',2),l('M140 194L150 160','#3d8c70',3)+flor(151,155,9,'#e58fb0'),r(126,176,30,24,3,'#7c2f4a')+l('M131 177V199',ou,2)+d('M145 182a6 6 0 1 0 4 9a5 5 0 1 1-4-9Z',ou),d('M142 156L154 176L142 200L130 176Z','#8d6fc4','stroke="#fff" stroke-width="2"'),r(134,168,18,30,4,'#222228')+r(136,171,14,23,2,'#8fd0ff')][v.mao];
  const gato=f=>d('M22 232L20 204L32 214H40L52 204L50 232Z',f)+el(36,238,17,15,f)+el(36,222,17,14,f)+c(30,220,3,'#c8e05a')+c(42,220,3,'#c8e05a')+l('M33 227q3 3 6 0','#fff8',1.5)+l('M52 246Q68 240 60 222',f,6);
  const pet=['',gato('#222228'),gato('#e08a3c'),el(36,230,18,22,'#8a6240')+el(36,238,11,13,'#d9bd94')+d('M20 214L22 200L32 210H40L50 200L52 214Z','#8a6240')+c(29,220,8,'#fff')+c(43,220,8,'#fff')+c(29,220,4,L)+c(43,220,4,L)+d('M33 227L39 227L36 233Z',ou),el(36,238,21,14,'#6fbf5a')+c(27,222,8,'#6fbf5a')+c(45,222,8,'#6fbf5a')+c(27,222,4,'#111')+c(45,222,4,'#111')+l('M26 238q10 7 20 0','#2c6b25',2),el(36,238,17,15,'#d9a066')+c(36,220,15,'#e8b47a')+el(20,224,7,13,'#8a5a30')+el(52,224,7,13,'#8a5a30')+c(30,218,2.5,L)+c(42,218,2.5,L)+el(36,226,4,3,L),el(28,205,6,18,'#f4f1ea')+el(44,205,6,18,'#f4f1ea')+el(36,238,17,15,'#f4f1ea')+c(36,224,14,'#fff')+c(31,222,2.5,L)+c(41,222,2.5,L)+c(36,228,2,'#e58fb0'),[[30,150,'#8d6fc4'],[170,120,'#e2603a'],[34,210,'#5b8fd0']].map(([x,y,f])=>el(x-6,y-3,7,9,f)+el(x+6,y-3,7,9,f)+el(x-4,y+7,4,5,f)+el(x+4,y+7,4,5,f)+l(`M${x} ${y-8}V${y+10}`,L,2.5)).join('')][v.pet];
  const tiara=coroa?d('M74 40L68 8L86 22L100 2L114 22L132 8L126 40Q100 30 74 40Z','#f0c43f','stroke="#a8791a" stroke-width="2"')+c(100,28,4,'#d92f6a'):'';
- return `<svg class="av" viewBox="0 0 200 260" role="img" aria-label="Personagem">${cena}${asa}${v.cabeca===8?el(100,100,62,64,ro):''}${atras}${pernas}${sap(90)}${sap(110)}${r(91,124,18,20,6,pele)}${roupa}${colar}${maos}${cabeca}${det}${nariz}${olho(80,0)}${olho(120,1)}${l(sob[0],v.cabelo===13?L:cab,sob[2])}${l(sob[1],v.cabelo===13?L:cab,sob[2])}${boca}${frente}${ocu}${br(54)}${br(146)}${chap}${mao}${pet}${tiara}</svg>`}
+ return `<svg class="av" viewBox="0 0 200 260" role="img" aria-label="Personagem">${cena}${asa}${v.cabeca===8?el(100,100,62,64,ro):''}${atras}${pernas}${sap(90)}${sap(110)}${r(91,124,18,18,6,pele)}${roupa}${colar}${maos}${cabeca}${det}${nariz}${olho(80,0)}${olho(120,1)}${l(sob[0],v.cabelo===13||v.cor_cab===8?L:cab,sob[2])}${l(sob[1],v.cabelo===13||v.cor_cab===8?L:cab,sob[2])}${boca}${frente}${ocu}${br(54)}${br(146)}${chap}${mao}${pet}${tiara}</svg>`}
 const $=i=>document.getElementById(i), ZAP='https://wa.me/5544988090260?text=';
 const el=(tag,texto,classe)=>{const e=document.createElement(tag);if(texto!=null)e.textContent=texto;if(classe)e.className=classe;return e};
 const guarda={ler(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},por(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -448,6 +474,7 @@ quiz();
 const PADRAO={como:'1. Escolha sua leitura na aba Tiragens.\n2. Chame a Kyara no WhatsApp.\n3. Faça o pagamento por Pix.\n4. Receba sua leitura.',
  faq:'Como é o pagamento?\nPor Pix.\n\nNão sei qual leitura escolher. E agora?\nFale com a Kyara: ela entende sua situação e indica o método.\n\nPreciso me cadastrar?\nNão. O cadastro é só para quem quer o cartão fidelidade e as outras vantagens.'};
 const blocos=t=>String(t||'').split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(b=>{const[a,...r]=b.split('\n');return[a,r.join('\n')]});
+const listaDicas=d=>Array.isArray(d)?d:blocos(d).map(([t,x])=>({t,x}));
 function pintarSite(s){
  s=s||{};
  $('status').hidden=!s.status;$('status').textContent=s.status==='cheia'?'● Agenda cheia':'● Atendendo';$('status').classList.toggle('cheia',s.status==='cheia');
@@ -455,23 +482,34 @@ function pintarSite(s){
  $('sobre').textContent=s.sobre||'Em breve a Kyara vai contar a história dela aqui 💛';
  $('como').textContent=s.como||PADRAO.como;
  $('faq').replaceChildren(...blocos(s.faq||PADRAO.faq).map(([p,r])=>{const d=el('details');const su=el('summary',p);const c=el('div',null,'body');c.append(el('p',r,'texto'));d.append(su,c);return d}));
- const dicas=blocos(s.dicas);$('dicas').replaceChildren(...(dicas.length?dicas.map(([t,x])=>{const a=el('article',null,'cartaz');a.append(el('h3',t),el('p',x,'texto'));return a}):[el('p','Em breve tem dica nova por aqui 🌿')]));
+ const dicas=listaDicas(s.dicas).map(d=>[d.t,d.x]);$('dicas').replaceChildren(...(dicas.length?dicas.map(([t,x])=>{const a=el('article',null,'cartaz');a.append(el('h3',t),el('p',x,'texto'));return a}):[el('p','Em breve tem dica nova por aqui 🌿')]));
  horarios=(s.horarios||[]).filter(Boolean);if(!horarios.includes(horaEscolhida))horaEscolhida='';pintarHoras();
 }
 let horarios=[], horaEscolhida='';
 function pintarHoras(){
  $('ag-horas').replaceChildren(...(horarios.length?horarios.map(h=>{const b=el('button',h,'mini');b.type='button';b.setAttribute('aria-pressed',h===horaEscolhida);b.onclick=()=>{horaEscolhida=h;pintarHoras()};return b}):[el('p','Nenhum horário liberado agora. Combine pelo WhatsApp 💛')]));links();
 }
+let modoVale='t', valorVale='';
+const quantia=()=>valorVale==='outro'?$('va-outro').value.replace(/\D/g,''):valorVale;
+const presente=()=>modoVale==='t'?$('va-leitura').value:'Vale de R$ '+(quantia()||'…');
+function pintarVale(){
+ $('va-t').setAttribute('aria-pressed',modoVale==='t');$('va-d').setAttribute('aria-pressed',modoVale==='d');
+ $('va-caixa-t').hidden=modoVale!=='t';$('va-caixa-d').hidden=modoVale!=='d';$('va-caixa-outro').hidden=valorVale!=='outro';
+ $('va-valores').replaceChildren(...['20','50','100','outro'].map(v=>{const b=el('button',v==='outro'?'Outro':'R$ '+v,'mini');b.type='button';b.setAttribute('aria-pressed',v===valorVale);b.onclick=()=>{valorVale=v;pintarVale()};return b}));links();
+}
+$('va-t').onclick=()=>{modoVale='t';pintarVale()};$('va-d').onclick=()=>{modoVale='d';pintarVale()};
 function links(){
  $('ag-ir').href=ZAP+encodeURIComponent('Olá, Kyara! Sou '+($('ag-nome').value.trim()||'…')+'. Quero agendar: '+$('ag-leitura').value+(horaEscolhida?', '+horaEscolhida:'')+'.');
- $('va-ir').href=ZAP+encodeURIComponent('Olá, Kyara! Sou '+($('va-nome').value.trim()||'…')+'. Quero um vale-presente: '+$('va-leitura').value+' para '+($('va-para').value.trim()||'…')+'.');
+ const msg=$('va-msg').value.trim(), de=$('va-nome').value.trim();
+  $('va-ir').href=ZAP+encodeURIComponent('Olá, Kyara! Quero dar um presente.\nPresente: '+presente()+'\nPara: '+($('va-para').value.trim()||'…')+(msg?'\nMensagem: '+msg:'')+(de?'\nDe: '+de:''));
 }
-['ag-leitura','ag-nome','va-leitura','va-para','va-nome'].forEach(i=>$(i).addEventListener('input',links));
+['ag-leitura','ag-nome','va-leitura','va-outro','va-para','va-msg','va-nome'].forEach(i=>$(i).addEventListener('input',links));
 /* o Firebase, quando carrega, registra o pedido */
 let registrarPedido=()=>{};
 $('ag-ir').onclick=e=>{const n=$('ag-nome').value.trim();if(!n||(horarios.length&&!horaEscolhida)){e.preventDefault();$('ag-aviso').textContent=!n?'Escreva seu nome.':'Escolha um horário.';return}registrarPedido({tipo:'agenda',nome:n,leitura:$('ag-leitura').value,horario:horaEscolhida,para:''})};
-$('va-ir').onclick=e=>{const n=$('va-nome').value.trim(),p=$('va-para').value.trim();if(!n||!p){e.preventDefault();$('va-aviso').textContent='Preencha os dois nomes.';return}registrarPedido({tipo:'vale',nome:n,leitura:$('va-leitura').value,horario:'',para:p})};
-pintarSite();rota();
+$('va-ir').onclick=e=>{const p=$('va-para').value.trim(), falta=modoVale==='d'&&!Number(quantia())?'Escolha o valor.':!p?'Diga para quem é o presente.':'';
+ if(falta){e.preventDefault();$('va-aviso').textContent=falta;return}$('va-aviso').textContent='';registrarPedido({tipo:'vale',nome:$('va-nome').value.trim(),leitura:presente(),horario:'',para:p})};
+pintarSite();pintarVale();rota();
 </script>
 <script type="module">
 const V='https://www.gstatic.com/firebasejs/12.12.0/';
@@ -498,9 +536,14 @@ const aberto=(p,i)=>souAdmin||((p[5]||{})[i]||0)<=total(ficha||{});
 function editor(){
  if(!rascunho)return;
  $('previa').innerHTML=desenho(rascunho);
- $('abas').replaceChildren(...[...new Set(PARTES.map(p=>p[1]))].map(a=>{const b=botao(a,()=>{abaAtual=a;editor()});b.setAttribute('aria-pressed',a===abaAtual);return b}));
- $('opcoes').replaceChildren(...PARTES.filter(p=>p[1]===abaAtual).map(p=>{const[k,,nome,ops,cores]=p,g=el('div',null,'grupo'),x=el('div');
-  x.append(...ops.map((o,i)=>{const livre=aberto(p,i);const b=botao(cores?'':(livre?o:'🔒 '+o),()=>{if(!livre){$('avisob').textContent='“'+o+'” libera com '+p[5][i]+(p[5][i]>1?' tiragens.':' tiragem.');return}rascunho[k]=i;$('avisob').textContent='';editor()},cores?'cor':'');if(cores){b.style.background=o;b.setAttribute('aria-label',nome+' '+(i+1))}if(!livre)b.classList.add('tranca');b.setAttribute('aria-pressed',(rascunho[k]||0)===i);return b}));
+ $('abas').replaceChildren(...[...new Set(PARTES.map(p=>p[1]))].map(a=>{const b=botao(a,()=>{abaAtual=a;$('avisob2').textContent='';editor()});b.setAttribute('aria-pressed',a===abaAtual);return b}));
+ const CORTE={rosto:'40 40 120 120',olhos:'55 62 90 62',sobr:'55 56 90 62',boca:'65 92 70 48',cabelo:'25 4 150 180',roupa:'40 122 120 122',sapato:'60 196 80 56',cabeca:'30 0 140 130',oculos:'50 58 100 70',brinco:'34 72 70 66',colar:'65 118 70 70',mao:'104 130 78 90',pet:'0 170 100 85',asas:'0 90 200 140'};
+ $('opcoes').replaceChildren(...PARTES.filter(p=>p[1]===abaAtual).map(p=>{const[k,,nome,ops,cores]=p,g=el('div',null,'grupo'),x=el('div',null,cores?'':'minis');
+  x.append(...ops.map((o,i)=>{const livre=aberto(p,i), falta=livre?'':p[5][i]+(p[5][i]>1?' tiragens':' tiragem');
+   const b=botao('',()=>{if(!livre){$('avisob').textContent=$('avisob2').textContent='“'+(cores?nome:o)+'” libera com '+falta+'.';return}rascunho[k]=i;$('avisob').textContent=$('avisob2').textContent='';editor()},cores?'cor':'op');
+   if(cores){b.style.background=o;b.setAttribute('aria-label',nome+' '+(i+1))}
+   else{b.innerHTML=desenho({...rascunho,[k]:i}).replace('viewBox="0 0 200 260"','viewBox="'+(CORTE[k]||'0 0 200 260')+'"').replace('class="av"','class="foto"');b.append(el('span',o));if(!livre)b.append(el('small','🔒 '+falta))}
+   if(!livre)b.classList.add('tranca');b.setAttribute('aria-pressed',(rascunho[k]||0)===i);return b}));
   g.append(el('p',nome),x);return g}));
 }
 $('sortear').onclick=()=>{for(const p of PARTES){const l=p[3].map((_,i)=>i).filter(i=>aberto(p,i));rascunho[p[0]]=l[Math.floor(Math.random()*l.length)]}editor()};
@@ -523,7 +566,7 @@ function pintar(){
  if(document.activeElement!==$('usuario')&&pronto)$('usuario').value=ficha.usuario;
  if(document.activeElement!==$('nome'))$('nome').value=ficha.nome||'';
  if(document.activeElement!==$('zap'))$('zap').value=ficha.whatsapp||'';
- if(!$('ag-nome').value){$('ag-nome').value=ficha.nome||'';$('va-nome').value=ficha.nome||'';links()}
+ if(!$('ag-nome').value){$('ag-nome').value=ficha.nome||'';links()}
  const n=ficha.selos||0, t=total(ficha), g=Math.floor(n/10), r=n>0&&n%10===0?10:n%10, dc=ficha.descontos||0;
  $('ola').textContent='Olá, '+(ficha.nome||'').split(' ')[0];$('apelido').textContent=pronto?'@'+ficha.usuario:'';$('meu-nome').textContent='@'+(ficha.usuario||'');
  const eu=desenho(ficha.boneco||INICIAL);$('retrato').innerHTML=eu;$('conq-eu').innerHTML=eu;
@@ -532,12 +575,12 @@ function pintar(){
  $('premio').textContent=[g?'🎁 Você tem '+g+(g>1?' tiragens grátis':' tiragem grátis')+' de até R$ 20.':'',dc?'💛 Você tem '+dc+(dc>1?' descontos':' desconto')+' de 20% por indicação.':'',g||dc?'Avise a Kyara no WhatsApp.':''].join(' ').trim();
  const h=(ficha.historico||[]).slice().reverse();
  $('historico').replaceChildren(...(h.length?h.map(x=>{const d=el('div',null,'cli');d.append(el('strong',x.t),el('small',x.d+' · '+dinheiro(x.v)));return d}):[el('p','Suas tiragens vão aparecer aqui depois da próxima leitura ✨')]));
- $('conq').replaceChildren(...[['🌱','1ª tiragem',t>=1],['🌙','3 tiragens',t>=3],['⭐','5 tiragens',t>=5],['👑','10 tiragens',t>=10],['💛','Indicou uma amiga',(ficha.indicacoes||0)>0],['🏆','Entrou no mês',Object.values(ficha.part||{}).some(Boolean)]].map(([i,nome,ok])=>{const d=el('div',null,ok?'on':'');d.append(el('b',ok?i:'🔒'),document.createTextNode(nome));return d}));
+ $('conq').replaceChildren(...[['🌱','1ª tiragem',t>=1],['🌙','3 tiragens',t>=3],['⭐','5 tiragens',t>=5],['👑','10 tiragens',t>=10],['💛','Indicou alguém',(ficha.indicacoes||0)>0],['🏆','Entrou no mês',Object.values(ficha.part||{}).some(Boolean)]].map(([i,nome,ok])=>{const d=el('div',null,ok?'on':'');d.append(el('b',ok?i:'🔒'),document.createTextNode(nome));return d}));
  const vou=!!(ficha.part&&ficha.part[mesDe(0)]);$('participar').textContent=vou?'✓ Participando (tocar para sair)':'Quero participar este mês';
  if(!rascunho)rascunho={...(ficha.boneco||INICIAL)};
  editor();
 }
-addEventListener('hashchange',()=>{avisoD();$('avisob').textContent='';if(location.hash==='#espaco/personagem'&&ficha){rascunho={...(ficha.boneco||INICIAL)};editor()}});
+addEventListener('hashchange',()=>{avisoD();$('avisob').textContent=$('avisob2').textContent='';if(location.hash==='#espaco/personagem'&&ficha){rascunho={...(ficha.boneco||INICIAL)};editor()}});
 
 /* ---------- diário ---------- */
 const diario=()=>F.doc(db,'diarios',user.uid);
@@ -550,7 +593,7 @@ U.onAuthStateChanged(auth,async u=>{
  user=u;ficha=null;rascunho=null;souAdmin=false;clientes=[];pedidos=[];caixa=[];notas=[];
  [...paradas,...paradasAdm].forEach(p=>p());paradas=[];paradasAdm=[];
  ['moderar','lista','pedidos','ganhos','ranking','notas','historico','previa','retrato','conq-eu'].forEach(i=>$(i).replaceChildren());
- ['usuario','nome','zap','indicou','nota-texto','ag-nome','va-nome','va-para'].forEach(i=>$(i).value='');links();
+ ['usuario','nome','zap','indicou','nota-texto','ag-nome','va-nome','va-para','va-msg','va-outro'].forEach(i=>$(i).value='');links();
  $('anonimo').checked=true;$('assina').hidden=true;pintar();
  if(!u)return;
  if($('conta').open){$('conta').close();if(!destino)location.hash='espaco'}
@@ -560,14 +603,15 @@ U.onAuthStateChanged(auth,async u=>{
   paradas.push(F.onSnapshot(ref(u.uid),d=>{ficha=d.data()||null;pintar()},falhou));
   paradas.push(F.onSnapshot(diario(),d=>{notas=d.data()?.notas||[];pintarNotas()},e=>console.error(e)));
  }catch(e){falhou(e)}
- /* só a administradora consegue listar; para os outros as regras recusam */
- paradas.push(F.onSnapshot(F.collection(db,'clientes'),q=>{clientes=q.docs.map(d=>({id:d.id,...d.data()}));
-   if(!souAdmin){souAdmin=true;
-    paradasAdm.push(F.onSnapshot(F.collection(db,'feedbacks'),moderar,e=>console.error(e)),
-     F.onSnapshot(F.collection(db,'pedidos'),x=>{pedidos=ordem(x);listarPedidos()},e=>console.error(e)),
-     F.onSnapshot(F.collection(db,'caixa'),x=>{caixa=ordem(x);ganhos()},e=>console.error(e)));
-    pintar()}
-   listar();ganhos()},()=>{}));
+ /* a resposta tem de vir do servidor: a memória do aparelho já tem o próprio cadastro e enganava o painel */
+ try{await F.getDocsFromServer(F.collection(db,'clientes'))}catch(e){return}
+ if(user!==u)return;
+ souAdmin=true;
+ paradas.push(F.onSnapshot(F.collection(db,'clientes'),q=>{clientes=q.docs.map(d=>({id:d.id,...d.data()}));listar();ganhos()},e=>console.error(e)),
+  F.onSnapshot(F.collection(db,'feedbacks'),moderar,e=>console.error(e)),
+  F.onSnapshot(F.collection(db,'pedidos'),x=>{pedidos=ordem(x);listarPedidos()},e=>console.error(e)),
+  F.onSnapshot(F.collection(db,'caixa'),x=>{caixa=ordem(x);ganhos()},e=>console.error(e)));
+ pintar();
 });
 function excluir(id,usuario){const b=F.writeBatch(db);b.delete(ref(id));b.delete(F.doc(db,'diarios',id));if(usuario)b.delete(nomeRef(usuario));return b.commit()}
 $('dados').onsubmit=async e=>{e.preventDefault();
@@ -590,12 +634,12 @@ $('compartilhar').onclick=()=>{const t='Faz sua leitura de tarot com a Kyara ✨
 
 /* ---------- painel ---------- */
 let pAba='Pedidos';
-function abasPainel(){$('p-abas').replaceChildren(...['Pedidos','Clientes','Ganhos','Do mês','Meu site','Feedbacks'].map(a=>{const b=botao(a,()=>{pAba=a;abasPainel()});b.setAttribute('aria-pressed',a===pAba);return b}));
+function abasPainel(){$('p-abas').replaceChildren(...['Pedidos','Clientes','Ganhos','Do mês','Meu site','Dicas','Feedbacks'].map(a=>{const b=botao(a,()=>{pAba=a;abasPainel()});b.setAttribute('aria-pressed',a===pAba);return b}));
  document.querySelectorAll('[data-p]').forEach(d=>d.hidden=d.dataset.p!==pAba)}
 abasPainel();
 function listarPedidos(){
  $('pedidos').replaceChildren(...(pedidos.length?pedidos.map(p=>{const d=el('article',null,'cli');
-  d.append(el('strong',(p.tipo==='vale'?'🎁 ':'🗓️ ')+p.nome),el('p',p.leitura+(p.horario?' · '+p.horario:'')+(p.para?' · para '+p.para:'')+' · '+data(p.criado)));
+  d.append(el('strong',(p.tipo==='vale'?'🎁 ':'🗓️ ')+(p.nome||'Sem nome')),el('p',p.leitura+(p.horario?' · '+p.horario:'')+(p.para?' · para '+p.para:'')+' · '+data(p.criado)));
   const x=el('div');
   if(p.horario&&(site.horarios||[]).includes(p.horario))x.append(botao('Confirmar e tirar o horário',()=>F.setDoc(F.doc(db,'destaque','site'),{...site,horarios:site.horarios.filter(h=>h!==p.horario)}).then(()=>formSite(true)).catch(naoSalvou)));
   x.append(botao('Apagar',()=>{if(confirm('Apagar este pedido?'))F.deleteDoc(F.doc(db,'pedidos',p.id)).catch(naoSalvou)}));
@@ -604,10 +648,10 @@ function listarPedidos(){
 function ganhos(){
  if(!souAdmin)return;
  const cards=[0,-1].map(k=>{const m=mesDe(k), a=clientes.reduce((s,c)=>s+((c.gasto||{})[m]||0),0), v=caixa.filter(x=>x.mes===m), b=v.reduce((s,x)=>s+x.valor,0);
-  const d=el('div',null,'cartaz');d.append(el('p',k?'Mês passado':'Este mês'),el('h3',dinheiro(a+b)),el('p',dinheiro(a)+' de cadastradas · '+dinheiro(b)+' avulsas'));
+  const d=el('div',null,'cartaz');d.append(el('p',k?'Mês passado':'Este mês'),el('h3',dinheiro(a+b)),el('p',dinheiro(a)+' com cadastro · '+dinheiro(b)+' avulsas'));
   if(!k)v.forEach(x=>{const l=el('p',x.desc+' · '+dinheiro(x.valor)+' ');l.append(botao('Apagar',()=>{if(confirm('Apagar essa venda?'))F.deleteDoc(F.doc(db,'caixa',x.id)).catch(naoSalvou)}));d.append(l)});
   return d});
- $('ganhos').replaceChildren(...cards,el('p',clientes.length+' cliente(s) cadastrada(s)'));
+ $('ganhos').replaceChildren(...cards,el('p',clientes.length+' cadastro(s) no site'));
 }
 $('venda').onsubmit=e=>{e.preventDefault();const v=numero($('venda-valor').value);if(v===null)return alert('Digite só o número no valor.');
  F.addDoc(F.collection(db,'caixa'),{desc:$('venda-desc').value.trim().slice(0,80),valor:v,mes:mesDe(0),criado:F.serverTimestamp()}).then(()=>e.target.reset()).catch(naoSalvou)};
@@ -642,10 +686,23 @@ $('busca').oninput=listar;$('qualmes').onchange=listar;
 let sujo=false;
 function formSite(forcar){if(sujo&&!forcar)return;sujo=false;
  $('s-status').value=site.status||'';$('s-promo').value=site.promo||'';$('s-promoOn').checked=!!site.promoOn;$('s-horarios').value=(site.horarios||[]).join('\n');
- $('s-sobre').value=site.sobre||'';$('s-como').value=site.como||PADRAO.como;$('s-faq').value=site.faq||PADRAO.faq;$('s-dicas').value=site.dicas||''}
+ $('s-sobre').value=site.sobre||'';$('s-como').value=site.como||PADRAO.como;$('s-faq').value=site.faq||PADRAO.faq}
 $('site').oninput=()=>{sujo=true;$('s-aviso').textContent=''};
-$('site').onsubmit=e=>{e.preventDefault();F.setDoc(F.doc(db,'destaque','site'),{status:$('s-status').value,promo:$('s-promo').value.trim(),promoOn:$('s-promoOn').checked,horarios:$('s-horarios').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,40),sobre:$('s-sobre').value.trim(),como:$('s-como').value.trim(),faq:$('s-faq').value.trim(),dicas:$('s-dicas').value.trim()}).then(()=>{sujo=false;$('s-aviso').textContent='Publicado ✓'}).catch(x=>{console.error(x);$('s-aviso').textContent='Não salvou. Tente de novo.'})};
-F.onSnapshot(F.doc(db,'destaque','site'),d=>{site=d.data()||{};pintarSite(site);formSite();listarPedidos()},e=>console.error(e));
+$('site').onsubmit=e=>{e.preventDefault();F.setDoc(F.doc(db,'destaque','site'),{...site,status:$('s-status').value,promo:$('s-promo').value.trim(),promoOn:$('s-promoOn').checked,horarios:$('s-horarios').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,40),sobre:$('s-sobre').value.trim(),como:$('s-como').value.trim(),faq:$('s-faq').value.trim()}).then(()=>{sujo=false;$('s-aviso').textContent='Publicado ✓'}).catch(x=>{console.error(x);$('s-aviso').textContent='Não salvou. Tente de novo.'})};
+F.onSnapshot(F.doc(db,'destaque','site'),d=>{site=d.data()||{};pintarSite(site);formSite();listarPedidos();painelDicas()},e=>console.error(e));
+let editDica=-1;
+const gravarDicas=dicas=>F.setDoc(F.doc(db,'destaque','site'),{...site,dicas});
+function limparDica(){editDica=-1;$('dica').reset();$('dica-titulo').textContent='Nova dica';$('dica-ok').textContent='Publicar dica';$('dica-nao').hidden=true}
+function painelDicas(){
+ $('dicas-lista').replaceChildren(...listaDicas(site.dicas).map((d,i)=>{const a=el('article',null,'cli'),x=el('div');a.append(el('strong',d.t));
+  x.append(botao('Editar',()=>{editDica=i;$('dica-t').value=d.t;$('dica-x').value=d.x;$('dica-titulo').textContent='Editando dica';$('dica-ok').textContent='Salvar mudança';$('dica-nao').hidden=false;$('dica-aviso').textContent='';$('dica').scrollIntoView()}),
+   botao('Apagar',()=>{if(confirm('Apagar a dica "'+d.t+'"?')){limparDica();gravarDicas(listaDicas(site.dicas).filter((_,k)=>k!==i)).catch(naoSalvou)}}));
+  a.append(x);return a}));
+}
+$('dica-nao').onclick=limparDica;
+$('dica').onsubmit=e=>{e.preventDefault();const d={t:$('dica-t').value.trim(),x:$('dica-x').value.trim()};if(!d.t||!d.x)return;
+ const l=listaDicas(site.dicas).slice(), editando=editDica>=0;if(editando)l[editDica]=d;else l.unshift(d);
+ $('dica-ok').disabled=true;gravarDicas(l).then(()=>{limparDica();$('dica-aviso').textContent=editando?'Dica salva ✓':'Dica publicada ✓ Pode escrever a próxima.'}).catch(x=>{console.error(x);$('dica-aviso').textContent='Não salvou. Tente de novo.'}).finally(()=>$('dica-ok').disabled=false)};
 registrarPedido=p=>{F.addDoc(F.collection(db,'pedidos'),{...p,criado:F.serverTimestamp()}).catch(e=>console.error(e))};
 
 /* ---------- consulente do mês e feedbacks ---------- */
